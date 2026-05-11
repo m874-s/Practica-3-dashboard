@@ -183,7 +183,7 @@ def load_data():
     cities = pd.DataFrame(cities_raw)
     cities["City Key"] = pd.to_numeric(cities["City Key"], errors="coerce")
     cities = cities[cities["City"] != "Unknown"]
-    cities = cities.sort_values("Valid To").drop_duplicates("City Key", keep="last")
+    cities = cities.drop_duplicates("City Key", keep="last")
 
     # ── Employees ──
     emp = pd.read_excel(
